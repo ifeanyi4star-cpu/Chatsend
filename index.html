@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1877f2">
+<title>ChatSend — Connect. Share. Chat.</title>
+<style>
+:root{--blue:#1877f2;--blue-dark:#0866d6;--bg:#f0f2f5;--ink:#1c1e21;--muted:#65676b;--line:#e4e6eb;--card:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+header{height:62px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:0 max(16px,calc((100vw - 1100px)/2))}
+.brand{font-size:25px;font-weight:800;color:var(--blue);letter-spacing:-1px}.top-actions{display:flex;gap:9px;align-items:center}.circle{border:0;background:#eef2f7;border-radius:50%;width:38px;height:38px;font-size:17px}
+.layout{max-width:1100px;margin:20px auto;padding:0 14px;display:grid;grid-template-columns:220px minmax(0,620px) 220px;gap:18px}
+.panel,.card{background:var(--card);border-radius:12px;box-shadow:0 1px 2px #00000012}
+.panel{padding:15px;height:max-content;position:sticky;top:80px}.menu{display:flex;gap:11px;align-items:center;padding:10px 7px;border-radius:8px;font-weight:600}.menu:hover{background:#f0f2f5}.menu span{font-size:20px;width:26px}
+.profile{display:flex;gap:10px;align-items:center;font-weight:700}.avatar{width:42px;height:42px;border-radius:50%;background:#dbeafe;color:#1456a0;display:grid;place-items:center;font-weight:800;flex-shrink:0}.avatar.small{width:36px;height:36px}.avatar.you{background:#dbeafe}
+h3{font-size:16px;margin:0 0 12px}.muted{color:var(--muted);font-size:13px}.composer{padding:15px;margin-bottom:16px}.compose-row{display:flex;gap:10px;align-items:center}.compose-row input{flex:1;border:0;background:#f0f2f5;border-radius:22px;padding:12px 15px;font-size:15px;min-width:0;outline-color:var(--blue)}
+.compose-actions{display:flex;border-top:1px solid var(--line);margin-top:13px;padding-top:10px;justify-content:space-around;gap:8px}.compose-actions button{background:transparent;border:0;padding:8px;border-radius:7px;color:var(--muted);font-weight:650}.compose-actions button:hover{background:#f0f2f5}
+button{cursor:pointer}.primary{background:var(--blue);color:#fff;border:0;border-radius:8px;padding:10px 15px;font-weight:700}.primary:hover{background:var(--blue-dark)}
+.post{padding:15px;margin-bottom:15px}.post-head{display:flex;align-items:center;gap:10px}.post-head .meta{flex:1}.post-head strong{display:block}.post-text{margin:14px 0;white-space:pre-wrap;overflow-wrap:anywhere}.post-art{height:185px;border-radius:9px;background:linear-gradient(135deg,#dbeafe,#eff6ff);display:grid;place-items:center;color:#1456a0;font-size:42px;font-weight:800;letter-spacing:-2px}.post-stats{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;padding:10px 2px;border-bottom:1px solid var(--line)}.post-buttons{display:flex;gap:4px;padding-top:7px}.post-buttons button{flex:1;background:transparent;border:0;padding:9px;border-radius:7px;color:var(--muted);font-weight:700}.post-buttons button:hover{background:#f0f2f5}.post-buttons .liked{color:var(--blue)}
+.comment-box{display:none;margin-top:10px;gap:7px}.comment-box.show{display:flex}.comment-box input{flex:1;min-width:0;border:1px solid var(--line);border-radius:20px;padding:9px 12px}.comment-list{font-size:13px;color:#444;margin-top:8px}.comment{background:#f0f2f5;border-radius:12px;padding:7px 10px;margin-top:5px}
+.side-note{font-size:13px;color:var(--muted);line-height:1.5}.right-item{padding:8px 0;border-bottom:1px solid var(--line)}.chat-preview{display:flex;gap:9px;align-items:center;padding:9px 0}.chat-preview strong{display:block;font-size:13px}.chat-preview small{color:var(--muted)}
+footer{color:var(--muted);font-size:12px;text-align:center;padding:20px}
+.modal-backdrop{position:fixed;inset:0;background:#0008;display:none;align-items:center;justify-content:center;padding:18px;z-index:10}.modal-backdrop.show{display:flex}.modal{background:#fff;border-radius:14px;padding:18px;width:min(440px,100%);max-height:85vh;overflow:auto}.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.modal-head h2{font-size:19px;margin:0}.close{border:0;background:#eef2f7;border-radius:50%;width:32px;height:32px}.field{width:100%;padding:11px;border:1px solid var(--line);border-radius:8px;margin:7px 0 12px;font:inherit}.chat-message{background:#eef2f7;padding:9px 12px;border-radius:13px;margin:7px 0;max-width:85%;font-size:14px}.chat-message.mine{background:#dbeafe;margin-left:auto}.mobile-nav{display:none}
+@media(max-width:850px){.layout{grid-template-columns:minmax(0,1fr) 210px}.left{display:none}}
+@media(max-width:620px){header{height:56px}.layout{display:block;margin:12px auto;padding:0 10px}.right{display:none}.brand{font-size:23px}.post,.composer{border-radius:10px}.mobile-nav{display:flex;position:sticky;bottom:0;background:#fff;border-top:1px solid var(--line);justify-content:space-around;padding:8px 3px;z-index:4}.mobile-nav button{border:0;background:transparent;font-size:20px;color:var(--muted);padding:5px 12px}.mobile-nav button.active{color:var(--blue)}}
+</style>
+</head>
+<body>
+<header><div class="brand">ChatSend</div><div class="top-actions"><button class="circle" aria-label="Search" onclick="toast('Search is a demo feature for now.')">⌕</button><button class="circle" aria-label="Messages" onclick="openChat()">✉</button><div class="avatar small you">Y</div></div></header>
+<div class="layout">
+<aside class="left panel">
+ <div class="profile"><div class="avatar you">Y</div><div>Your profile<br><span class="muted">Welcome to ChatSend</span></div></div>
+ <div style="height:12px"></div>
+ <div class="menu"><span>📰</span> Feed</div><div class="menu" onclick="openChat()"><span>💬</span> Messages</div><div class="menu" onclick="toast('Friend discovery will be added in a future version.')"><span>👥</span> Friends</div><div class="menu" onclick="toast('Notifications will be added in a future version.')"><span>🔔</span> Notifications</div><div class="menu" onclick="toast('Profile editing will be added in a future version.')"><span>👤</span> My profile</div>
+</aside>
+<main>
+ <section class="card composer">
+  <div class="compose-row"><div class="avatar you">Y</div><input id="postInput" maxlength="500" placeholder="What's on your mind?"></div>
+  <div class="compose-actions"><button onclick="document.getElementById('postInput').focus()">✍️ Write a post</button><button onclick="toast('Photo and video uploads are not connected in this demo.')">🖼️ Photo/video</button><button class="primary" onclick="addPost()">Post</button></div>
+ </section>
+ <div id="feed">
+  <article class="card post">
+   <div class="post-head"><div class="avatar">CS</div><div class="meta"><strong>ChatSend Community</strong><span class="muted">Welcome post · Demo</span></div><span class="muted">•••</span></div>
+   <div class="post-text">Welcome to ChatSend! 🎉 This is your new space to connect, share ideas and chat with people. Write your first post above.</div>
+   <div class="post-art">ChatSend</div>
+   <div class="post-stats"><span class="likes-count">💙 3 likes</span><span>2 comments</span></div>
+   <div class="post-buttons"><button onclick="likePost(this)">♡ Like</button><button onclick="toggleComments(this)">💬 Comment</button><button onclick="toast('Sharing will be available when ChatSend has real accounts.')">↗ Share</button></div>
+   <div class="comment-box"><input placeholder="Write a comment…" maxlength="200"><button class="primary" onclick="addComment(this)">Send</button></div><div class="comment-list"><div class="comment">Glad to be here! 👋</div></div>
+  </article>
+  <article class="card post">
+   <div class="post-head"><div class="avatar" style="background:#dcfce7;color:#166534">AM</div><div class="meta"><strong>Alex Morgan</strong><span class="muted">Yesterday · Sample profile</span></div><span class="muted">•••</span></div>
+   <div class="post-text">A little reminder: keep learning, keep growing, and encourage someone today. 🌱</div>
+   <div class="post-stats"><span class="likes-count">💙 12 likes</span><span>4 comments</span></div>
+   <div class="post-buttons"><button onclick="likePost(this)">♡ Like</button><button onclick="toggleComments(this)">💬 Comment</button><button onclick="toast('Sharing will be available when ChatSend has real accounts.')">↗ Share</button></div>
+   <div class="comment-box"><input placeholder="Write a comment…" maxlength="200"><button class="primary" onclick="addComment(this)">Send</button></div><div class="comment-list"></div>
+  </article>
+ </div>
+ <footer>ChatSend demo · Your posts stay in this browser only.</footer>
+</main>
+<aside class="right panel">
+ <h3>People you may know</h3>
+ <div class="right-item"><div class="profile"><div class="avatar" style="background:#fce7f3;color:#9d174d">JM</div><div>Jamie Miller<br><span class="muted">3 mutual friends</span></div></div></div>
+ <div class="right-item"><div class="profile"><div class="avatar" style="background:#fef3c7;color:#92400e">RK</div><div>Rita King<br><span class="muted">5 mutual friends</span></div></div></div>
+ <p class="side-note">These are sample profiles. Friend requests are not connected yet.</p>
+ <h3 style="margin-top:22px">Messages</h3>
+ <div class="chat-preview" onclick="openChat()"><div class="avatar small">CS</div><div><strong>ChatSend Team</strong><small>Welcome to your demo inbox</small></div></div>
+</aside>
+</div>
+<nav class="mobile-nav"><button class="active" aria-label="Home">⌂</button><button aria-label="Friends" onclick="toast('Friends will be added in a future version.')">♧</button><button aria-label="Create post" onclick="document.getElementById('postInput').focus()">＋</button><button aria-label="Messages" onclick="openChat()">✉</button><button aria-label="Profile" onclick="toast('Profile editing will be added in a future version.')">☻</button></nav>
+<div class="modal-backdrop" id="chatModal" onclick="if(event.target===this)closeChat()"><div class="modal"><div class="modal-head"><h2>💬 ChatSend messages</h2><button class="close" onclick="closeChat()">✕</button></div><p class="muted">Demo conversation — messages are only saved on this screen.</p><div id="messages"><div class="chat-message">Welcome to ChatSend! 👋</div><div class="chat-message mine">Thanks! Happy to be here.</div></div><div style="display:flex;gap:7px;margin-top:15px"><input class="field" id="chatInput" style="margin:0" placeholder="Write a message…" maxlength="300"><button class="primary" onclick="sendMessage()">Send</button></div></div></div>
+<div id="toast" style="position:fixed;bottom:70px;left:50%;transform:translateX(-50%);background:#202124;color:white;padding:10px 15px;border-radius:9px;display:none;z-index:20;font-size:13px;max-width:90%;text-align:center"></div>
+<script>
+function toast(message){const t=document.getElementById('toast');t.textContent=message;t.style.display='block';clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.style.display='none',2600)}
+function addPost(){const input=document.getElementById('postInput'),value=input.value.trim();if(!value){toast('Write something before posting.');return}const article=document.createElement('article');article.className='card post';article.innerHTML='<div class="post-head"><div class="avatar you">Y</div><div class="meta"><strong>You</strong><span class="muted">Just now · Demo post</span></div></div><div class="post-text"></div><div class="post-stats"><span class="likes-count">💙 0 likes</span><span>0 comments</span></div><div class="post-buttons"><button onclick="likePost(this)">♡ Like</button><button onclick="toggleComments(this)">💬 Comment</button><button onclick="toast(\\'Sharing is not connected in this demo.\\')">↗ Share</button></div><div class="comment-box"><input placeholder="Write a comment…" maxlength="200"><button class="primary" onclick="addComment(this)">Send</button></div><div class="comment-list"></div>';article.querySelector('.post-text').textContent=value;document.getElementById('feed').prepend(article);input.value='';toast('Your demo post was added!')}
+function likePost(button){const post=button.closest('.post'),count=post.querySelector('.likes-count');let liked=button.dataset.liked==='yes';let n=Number(count.dataset.count||count.textContent.match(/\\d+/)?.[0]||0);n+=liked?-1:1;button.dataset.liked=liked?'no':'yes';button.textContent=liked?'♡ Like':'💙 Liked';button.classList.toggle('liked',!liked);count.dataset.count=n;count.textContent='💙 '+n+' likes'}
+function toggleComments(button){button.closest('.post').querySelector('.comment-box').classList.toggle('show')}
+function addComment(button){const box=button.parentElement,input=box.querySelector('input'),value=input.value.trim();if(!value){toast('Write a comment first.');return}const item=document.createElement('div');item.className='comment';item.textContent='You: '+value;box.nextElementSibling.appendChild(item);input.value=''}
+function openChat(){document.getElementById('chatModal').classList.add('show')}
+function closeChat(){document.getElementById('chatModal').classList.remove('show')}
+function sendMessage(){const input=document.getElementById('chatInput'),value=input.value.trim();if(!value)return;const item=document.createElement('div');item.className='chat-message mine';item.textContent=value;document.getElementById('messages').appendChild(item);input.value='';item.scrollIntoView({block:'nearest'})}
+</script>
+</body></html>
